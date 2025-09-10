@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Sign Up - Fragranzia</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #2c2c2c;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+
+        }
+
+        .page-title {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: #a0a0a0;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .left-section {
+
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-shape {
+            width: 350px;
+            height: 360px;
+            overflow: hidden;
+            border-top-right-radius: 40%;
+            border-bottom-left-radius: 40%;
+            position: relative;
+            margin-top: 13%;
+            margin-left: 5%;
+        }
+
+        .custom-shape img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+                      
+        }
+
+        .overlay-text {
+            position: absolute;
+            top: 70%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgb(250, 247, 247);
+            text-align: center;
+            padding: 10px;            
+        }
+
+        .overlay-text h2 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 5%;
+        }
+
+        .overlay-text p {
+            font-size: 0.9rem;
+        }
+
+
+
+        .right-section {
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #333;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-btn:hover {
+            border-color: #007bff;
+            color: #007bff;
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-control {
+            padding: 15px 20px 15px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+            background: white;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            z-index: 2;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .form-check {
+            margin: 25px 0;
+        }
+
+        .form-check-input:checked {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .terms-link {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 15px;
+            background: #20c997;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .signup-btn:hover {
+            background: #1ba085;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(32, 201, 151, 0.3);
+        }
+
+        .login-link {
+            text-align: center;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 20px;
+                border-radius: 15px;
+            }
+
+            .left-section {
+                min-height: 300px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: .5rem;
+            }
+
+            .right-section {
+                padding: 30px 25px;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+
+            .page-title {
+                position: relative;
+                top: auto;
+                left: auto;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+
+            .main-container {
+                margin: 10px;
+            }
+
+            .hero-content {
+                padding: 20px;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .right-section {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+        <div class="row g-0">
+            <!-- Left Section with Image and Hero Content -->
+            <div class="custom-shape">
+                <img src="Signgirl.sjpg.jpg" alt="Fragrance" class="sign" href="signup.html" href="product.html" href="Home.html" href="about.html">
+                <div class="overlay-text">
+                    <h2>Let’s Get Started!</h2>
+                    <p>Create your account and  unlock the full potential of Fragraniza.</p>
+                </div>
+            </div>
+            <!-- Right Section with Sign-up Form -->
+            <div class="col-lg-6">
+                <div class="right-section">
+                    <!-- Social Sign-up Buttons -->
+                    <div class="social-buttons">
+                        <button class="social-btn">
+                            <i class="fab fa-google text-success"></i>
+                            Google
+                        </button>
+                        <button class="social-btn">
+                            <i class="fab fa-facebook-f text-primary"></i>
+                            Facebook
+                        </button>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="divider">
+                        <span>___________________or sign up with email_________________</span>
+                    </div>
+
+                    <!-- Sign-up Form -->
+                    <form>
+                        <div class="form-group">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" class="form-control" placeholder="Enter your username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" class="form-control" placeholder="Enter your E-Mail" required>
+                        </div>
+
+                        <div class="form-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password"
+                                required>
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('password')"></i>
+                        </div>
+
+                        <div class="form-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-control" id="confirmPassword"
+                                placeholder="Confirm your password" required>
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword('confirmPassword')"></i>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="terms" checked required>
+                            <label class="form-check-label" for="terms">
+                                Agree with <a href="#" class="terms-link">terms & conditions</a>
+                            </label>
+                        </div>
+
+                        <!-- Sign-up Button -->
+                        <button type="submit" class="signup-btn">Sign up</button>
+
+                        <!-- Login Link -->
+                        <div class="login-link">
+                            Already have an account? <a href="loginpage.html">Login</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.nextElementSibling;
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Form submission handling
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form values
+            const username = document.querySelector('input[type="text"]').value;
+            const email = document.querySelector('input[type="email"]').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+
+            // Basic validation
+            if (!username || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            if (!terms) {
+                alert('Please agree to the terms and conditions');
+                return;
+            }
+
+            // Here you would typically send the data to your server
+            alert('Account created successfully! Welcome to Fragranzia!');
+        });
+    </script>
+</body>
+
+</html>
